@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TouchDesigner 3-Day Workshop — Schedule</title>
+<style>
+  /* Screen + Print friendly */
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #fff;
+    color: #111;
+    font-family: "Segoe UI", "Sarabun", -apple-system, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  body {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 12mm 14mm;
+  }
+  .no-print { display: block; }
+  @media print {
+    .no-print { display: none !important; }
+    body { padding: 0; }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    h2 { page-break-after: avoid; }
+    .slot { page-break-inside: avoid; }
+  }
+  .print-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    z-index: 100;
+  }
+  .print-button:hover { background: #333; }
+
+  /* Cover page */
+  .cover {
+    text-align: left;
+    padding: 8mm 0 12mm;
+    border-bottom: 2px solid #111;
+    margin-bottom: 8mm;
+  }
+  .cover h1 {
+    font-size: 26pt;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 6pt;
+  }
+  .cover .subtitle {
+    font-size: 12pt;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 14pt;
+  }
+  .cover .meta {
+    font-size: 9.5pt;
+    color: #888;
+    font-family: "Consolas", "JetBrains Mono", monospace;
+  }
+
+  /* Section headers */
+  h2 {
+    font-size: 16pt;
+    font-weight: 600;
+    margin: 14pt 0 8pt;
+    color: #111;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4pt;
+  }
+  h2 .day-num {
+    font-family: "Consolas", monospace;
+    font-size: 10pt;
+    color: #888;
+    margin-right: 12pt;
+    font-weight: 400;
+  }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: 600;
+    margin: 10pt 0 4pt;
+    color: #222;
+  }
+  h4 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    margin: 6pt 0 2pt;
+    color: #333;
+  }
+
+  p { margin-bottom: 5pt; }
+  ul, ol { margin: 4pt 0 8pt 16pt; }
+  li { margin-bottom: 2pt; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 10pt;
+    font-size: 9.5pt;
+  }
+  th, td {
+    text-align: left;
+    padding: 4pt 8pt;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+  }
+  th {
+    background: #f4f4f4;
+    font-weight: 600;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    border-bottom: 1px solid #888;
+  }
+
+  /* Schedule slots */
+  .slot {
+    display: grid;
+    grid-template-columns: 78pt 1fr;
+    gap: 12pt;
+    padding: 6pt 0;
+    border-bottom: 1px dotted #ccc;
+  }
+  .slot-time {
+    color: #888;
+    font-family: "Consolas", monospace;
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+  .slot-content h4 { margin-top: 0; }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 1pt 6pt;
+    border: 1px solid #999;
+    border-radius: 8pt;
+    font-size: 8pt;
+    color: #555;
+    margin-right: 3pt;
+    margin-bottom: 2pt;
+    font-weight: 500;
+  }
+  .pill.lecture { background: #eef; border-color: #88a; color: #225; }
+  .pill.workshop { background: #fee; border-color: #c88; color: #722; }
+  .pill.output { background: #efe; border-color: #8c8; color: #252; }
+
+  /* Output box */
+  .out {
+    background: #f7f7f0;
+    border-left: 3px solid #555;
+    padding: 4pt 8pt;
+    margin: 4pt 0;
+    font-size: 9.5pt;
+  }
+  .out strong { color: #111; }
+
+  /* Day card on cover */
+  .day-summary {
+    border: 1px solid #ddd;
+    padding: 8pt 12pt;
+    margin: 6pt 0;
+    border-radius: 3pt;
+  }
+  .day-summary .day-num {
+    font-family: "Consolas", monospace;
+    font-size: 9pt;
+    color: #888;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .day-summary .day-title {
+    font-size: 12pt;
+    font-weight: 600;
+    margin: 2pt 0;
+  }
+  .day-summary .day-goal {
+    font-size: 10pt;
+    color: #555;
+    font-style: italic;
+  }
+
+  footer {
+    margin-top: 16pt;
+    padding-top: 6pt;
+    border-top: 1px solid #ccc;
+    font-size: 8.5pt;
+    color: #888;
+    font-family: "Consolas", monospace;
+  }
+</style>
+</head>
+<body>
+
+<button class="print-button no-print" onclick="window.print()">🖨️  Save as PDF (Ctrl+P)</button>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="page">
+
+<div class="cover">
+  <h1>TouchDesigner 3-Day Workshop</h1>
+  <p class="subtitle">Project-Based Training for Creative Tech &amp; Interactive Art<br>สำหรับ software house ที่ขยายเข้าสู่ creative tech</p>
+  <p class="meta">v1 · Curriculum prepared by Wave Pongruengkiat · 2026-05-08</p>
+</div>
+
+<h2>Workshop Overview</h2>
+<p><strong>Format</strong>: 3 days × 8 hours = 24 contact hours · Project-based · Lecture + Workshop · Group size 6–10</p>
+<p><strong>Goal</strong>: เมื่อจบ workshop ผู้เรียนสามารถสร้าง interactive system ที่รับ input → process → output ได้เอง, เชื่อมต่อกับอุปกรณ์ภายนอกผ่าน multiple protocols, และทำ mini-project แบบทีมจาก concept → demo</p>
+
+<h3>3-Day At-a-Glance</h3>
+
+<div class="day-summary">
+  <div class="day-num">DAY 01</div>
+  <div class="day-title">Foundation + First Interactive Sketch</div>
+  <div class="day-goal">🎯 Goal: ผู้เรียนทุกคนมี interactive sketch ที่ใช้ได้จริงบนเครื่องตัวเอง</div>
+  <p style="font-size: 9.5pt; margin-top: 4pt;"><strong>Outputs:</strong> webcam_fx.tox · audio_visual.tox</p>
+</div>
+
+<div class="day-summary">
+  <div class="day-num">DAY 02</div>
+  <div class="day-title">Talk to Things — Device Integration</div>
+  <div class="day-goal">🎯 Goal: ผู้เรียนเลือก protocol และต่อ TD เข้ากับอุปกรณ์ของบริษัทได้</div>
+  <p style="font-size: 9.5pt; margin-top: 4pt;"><strong>Outputs:</strong> device_integration.tox (เลือก: Serial / DMX / NDI / MIDI / MQTT) · Resource handbook</p>
+</div>
+
+<div class="day-summary">
+  <div class="day-num">DAY 03</div>
+  <div class="day-title">Ship Mini Project (Team)</div>
+  <div class="day-goal">🎯 Goal: แต่ละทีมส่งมอบ mini interactive project ที่นำกลับไปใช้ในบริษัทได้</div>
+  <p style="font-size: 9.5pt; margin-top: 4pt;"><strong>Outputs:</strong> 2–3 working mini-projects · 30s recordings · presentations</p>
+</div>
+
+<h3>Daily Rhythm</h3>
+<table>
+  <tr><th>Time</th><th>Type</th><th>Notes</th></tr>
+  <tr><td>09:00–12:00</td><td>Lecture + Hands-on</td><td>Concepts + guided tutorial</td></tr>
+  <tr><td>12:00–13:00</td><td>Lunch</td><td>Networking, Q&amp;A</td></tr>
+  <tr><td>13:00–17:00</td><td>Workshop + Show &amp; Tell</td><td>Apply, build, present</td></tr>
+</table>
+
+<h3>What Each Participant Needs</h3>
+<table>
+  <tr><th>Required</th><th>Optional</th></tr>
+  <tr>
+    <td>
+      • Programming basics (any language)<br>
+      • Laptop (Win 10+ or macOS, 16GB RAM, GPU)<br>
+      • TouchDesigner (Edu or Commercial license)<br>
+      • Webcam + headphones/speakers<br>
+      • 3-button mouse
+    </td>
+    <td>
+      • Linear algebra basics<br>
+      • Shader exposure (GLSL)<br>
+      • Audio production background<br>
+      • Hardware tinkering (Arduino, sensors)
+    </td>
+  </tr>
+</table>
+
+</div>
+
+<!-- ============ DAY 1 ============ -->
+<div class="page">
+
+<h2><span class="day-num">DAY 01</span>Foundation + First Interactive Sketch</h2>
+
+<div class="slot">
+  <div class="slot-time">09:00–10:00</div>
+  <div class="slot-content">
+    <h4>Welcome &amp; Orientation</h4>
+    <span class="pill lecture">lecture</span>
+    <ul>
+      <li>Workshop overview, 3-day arc, expectations</li>
+      <li>Why TouchDesigner? เปรียบเทียบกับ Unity / Three.js / Processing / Max/MSP</li>
+      <li>Real-world examples: instructor's past work + industry references</li>
+      <li>Software house's specific opportunity — integration projects, retail installations, conference visuals, product demos</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">10:00–11:30</div>
+  <div class="slot-content">
+    <h4>TouchDesigner Thinking — Operators &amp; Logic</h4>
+    <span class="pill lecture">lecture</span> <span class="pill workshop">hands-on</span>
+    <ul>
+      <li><strong>Operator family</strong>: TOP / CHOP / SOP / MAT / DAT / COMP — what each does</li>
+      <li><strong>Coder bridge</strong>: TOPs ≈ Promise&lt;Texture&gt;, CHOPs ≈ AsyncIterator&lt;float[]&gt;, SOPs = mesh, DATs = tables/scripts</li>
+      <li><strong>Cook order</strong> — TD's lazy pull-based evaluation</li>
+      <li><strong>Wires &amp; type compatibility</strong> — conversion ops</li>
+      <li>Hands-on: open TD, navigate UI, first network (constant TOP → noise TOP → render)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">11:30–12:00</div>
+  <div class="slot-content">
+    <h4>Break &amp; Q&amp;A</h4>
+    <p>Walk-around: ตรวจ laptop ของแต่ละคน, แก้ install issues, calibrate UI</p>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">13:00–14:30</div>
+  <div class="slot-content">
+    <h4>Tutorial 1 — Visual Interactive (Webcam + Effects)</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li><code>Video Device In TOP</code> — webcam capture, format, resolution</li>
+      <li>Image processing chain: Levels, Edge, Blur, Composite</li>
+      <li><strong>Feedback TOP</strong> — temporal effects (motion trails, decay)</li>
+      <li><strong>Render TOP basics</strong> — Geometry COMP + Camera + Light</li>
+      <li>Display via Window COMP (full-screen output)</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> webcam_fx.tox (reusable component)</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">14:30–16:00</div>
+  <div class="slot-content">
+    <h4>Tutorial 2 — Audio Interactive (Mic → Visual)</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li><code>Audio Device In CHOP</code> — mic / system audio capture</li>
+      <li><code>Audio Spectrum CHOP</code> — FFT analysis, frequency bins</li>
+      <li><code>Audio Filter CHOP</code> — bass/mid/treble separation</li>
+      <li><strong>CHOP → TOP bridging</strong> — values to drive visuals (size, color, position)</li>
+      <li>Math CHOP, Filter CHOP — smooth/scale signal</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> audio_visual.tox (reusable component)</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">16:00–17:00</div>
+  <div class="slot-content">
+    <h4>Day 1 Wrap-Up</h4>
+    <span class="pill lecture">discussion</span>
+    <ul>
+      <li>Show &amp; tell: each participant demos components (~2 min each)</li>
+      <li>Common patterns + gotchas review</li>
+      <li>Preview Day 2 + homework: explore TD examples folder</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<!-- ============ DAY 2 ============ -->
+<div class="page">
+
+<h2><span class="day-num">DAY 02</span>Talk to Things — Device Integration</h2>
+
+<div class="slot">
+  <div class="slot-time">09:00–10:30</div>
+  <div class="slot-content">
+    <h4>Connection Anatomy — Why TD as Integrator</h4>
+    <span class="pill lecture">lecture</span>
+    <ul>
+      <li><strong>Integrator advantage</strong>: TD as "lingua franca" of creative tech</li>
+      <li>Protocol survey:
+        <ul>
+          <li><strong>OSC</strong> — phone, music apps, sensors (most common)</li>
+          <li><strong>Serial</strong> — Arduino, ESP32, custom hardware</li>
+          <li><strong>NDI</strong> — video over network</li>
+          <li><strong>Spout / Syphon</strong> — texture sharing (Resolume, Unity, web)</li>
+          <li><strong>OBS</strong> — virtual camera, streaming</li>
+          <li><strong>DMX</strong> — lighting fixtures</li>
+          <li><strong>MIDI</strong> — controllers, sequencers</li>
+          <li><strong>WebSocket / HTTP / MQTT</strong> — web ↔ TD bridge</li>
+        </ul>
+      </li>
+      <li>Decision matrix: which protocol for which use case</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">10:30–12:00</div>
+  <div class="slot-content">
+    <h4>Tutorial 3 — OSC Foundation (Phone as Controller)</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li><strong>TouchOSC Mark II</strong> setup — phone install, layout design</li>
+      <li><code>OSC In CHOP</code> — listen for messages, route paths to values</li>
+      <li>Bidirectional: <code>OSC Out CHOP</code> for feedback</li>
+      <li>Apply OSC values to Day 1 components (control webcam_fx parameters)</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> Phone-controlled visual component</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">13:00–14:00</div>
+  <div class="slot-content">
+    <h4>TouchDesigner UI Essentials</h4>
+    <span class="pill lecture">lecture</span> <span class="pill workshop">hands-on</span>
+    <ul>
+      <li><strong>Custom Parameters</strong> — exposing controls on a COMP</li>
+      <li><strong>Panel COMP</strong> — building actual UI for operators / artists</li>
+      <li><strong>Container COMP</strong> — organizing networks</li>
+      <li><strong>Replicators</strong> — generating UI dynamically from data</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">14:00–16:00</div>
+  <div class="slot-content">
+    <h4>Pick Your Protocol — Track Workshop</h4>
+    <span class="pill workshop">workshop</span>
+    <p>ผู้เรียนแบ่งเลือก track ตาม <strong>อุปกรณ์ของบริษัท</strong> หรือสนใจ:</p>
+    <table>
+      <tr><th>Track</th><th>What you'll build</th><th>Hardware needed</th></tr>
+      <tr><td><strong>A. Serial</strong></td><td>Sensor → TD value (e.g. ESP32 + photoresistor)</td><td>Arduino/ESP32 + sensor</td></tr>
+      <tr><td><strong>B. DMX</strong></td><td>TD-controlled lighting (color, intensity)</td><td>DMX interface + 1–2 fixtures</td></tr>
+      <tr><td><strong>C. NDI / Spout</strong></td><td>Multi-app pipeline (TD ↔ OBS ↔ Resolume ↔ web)</td><td>Just laptop</td></tr>
+      <tr><td><strong>D. MIDI</strong></td><td>Controller → TD parameter mapping</td><td>MIDI controller</td></tr>
+      <tr><td><strong>E. MQTT / WebSocket</strong></td><td>Browser-based input → TD (relevant for software house)</td><td>Just laptop</td></tr>
+    </table>
+    <div class="out"><strong>Output:</strong> device_integration.tox (chosen protocol)</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">16:00–17:00</div>
+  <div class="slot-content">
+    <h4>How to Learn TouchDesigner — Resource Workshop</h4>
+    <span class="pill lecture">lecture</span>
+    <ul>
+      <li><strong>Official</strong>: derivative.ca/Help, in-app palette, examples folder</li>
+      <li><strong>Community tutorials</strong>: bileam tschepe (elekktronaut), Interactive &amp; Immersive HQ, Matthew Ragan, TouchDesigner Help on YouTube</li>
+      <li><strong>Community</strong>: TouchDesigner Forum, Reddit r/touchdesigner, Discord servers</li>
+      <li><strong>AI-assisted workflow</strong>: prompt patterns for TD help, GLSL TOP custom shaders via AI, Python scripting via AI, when to ask community vs AI</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> Resource handbook (PDF + curated bookmarks + AI prompt templates)</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ============ DAY 3 ============ -->
+<div class="page">
+
+<h2><span class="day-num">DAY 03</span>Ship Mini Project (Team)</h2>
+
+<div class="slot">
+  <div class="slot-time">09:00–10:00</div>
+  <div class="slot-content">
+    <h4>Artistic Thinking for Interactive Art</h4>
+    <span class="pill lecture">lecture</span>
+    <ul>
+      <li><strong>4 elements of interactive system</strong>: Input → Transformation → Output → Audience</li>
+      <li><strong>Designing the "feel"</strong>: curiosity / awe / calm / play / surprise</li>
+      <li><strong>3 magnitudes</strong>: Subtle (audience leans in) / Direct (audience plays) / Overwhelming (audience watches)</li>
+      <li><strong>Common pitfalls</strong>:
+        <ul>
+          <li>Too literal (sensor → exact same thing on screen)</li>
+          <li>Too random (no pattern → audience disengages)</li>
+          <li>Too unresponsive (latency &gt; 200ms kills it)</li>
+          <li>Too complex (audience doesn't know how to engage)</li>
+        </ul>
+      </li>
+      <li><strong>Less is more</strong>: 1 strong response &gt; 5 weak ones</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">10:00–11:00</div>
+  <div class="slot-content">
+    <h4>Brainstorm — Use Cases for the Company</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li>Group brainstorm: where could the company use creative tech?
+        <ul>
+          <li>In-house demos for clients (sales tool)</li>
+          <li>Office ambient (lobby installation, conference room)</li>
+          <li>Conference / booth / exhibition visuals</li>
+          <li>Product launch demos with sensors</li>
+          <li>Internal team activities (hackathon, retreat)</li>
+          <li>Client deliverable (productized creative tech)</li>
+        </ul>
+      </li>
+      <li>Form 2–3 person teams (3 teams ideal)</li>
+      <li>Each team picks 1 use case → defines: Concept (1 sentence), Input, Output, Audience experience</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">11:00–12:00</div>
+  <div class="slot-content">
+    <h4>Project Sketch + Tech Plan</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li>Each team sketches system on paper / whiteboard
+        <ul>
+          <li>Block diagram: input → process → output</li>
+          <li>Day 1 + Day 2 components reused</li>
+          <li>New logic needed</li>
+        </ul>
+      </li>
+      <li>Instructor reviews each plan, suggests scope adjustments</li>
+      <li>Hardware checkout (DMX, sensors, etc.)</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> Each team has signed-off project plan</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">13:00–15:30</div>
+  <div class="slot-content">
+    <h4>Build Time — Coached Sprint</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li>2.5 hours of focused build</li>
+      <li>Instructor + co-facilitator circulate, offer 1-on-1 coaching</li>
+      <li>Common interventions: scope cuts, smoothing, audience cues, performance profiling</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">15:30–16:00</div>
+  <div class="slot-content">
+    <h4>Polish + Capture</h4>
+    <span class="pill workshop">workshop</span>
+    <ul>
+      <li>30-min final polish — fix presentation flow</li>
+      <li>30-second video / screen capture per team</li>
+      <li>Save .toe files + assets to common folder</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">16:00–17:00</div>
+  <div class="slot-content">
+    <h4>Presentations + Critique</h4>
+    <span class="pill workshop">presentation</span>
+    <ul>
+      <li>Each team: 5-min demo + 3-min Q&amp;A
+        <ul>
+          <li>Concept · Live demo · What worked / was hard · Production possibilities</li>
+        </ul>
+      </li>
+      <li>Instructor reflection per team: strongest moment, 1 specific suggestion, industry context</li>
+    </ul>
+    <div class="out"><strong>Output:</strong> 2–3 working mini-projects + recordings + portfolio-worthy material</div>
+  </div>
+</div>
+
+<div class="slot">
+  <div class="slot-time">17:00–17:30</div>
+  <div class="slot-content">
+    <h4>Course Wrap + Next Steps</h4>
+    <span class="pill lecture">closing</span>
+    <ul>
+      <li>Recap of skills acquired</li>
+      <li>2-week mini challenges for self-practice</li>
+      <li>Resource handoff (PDF, .toe files, links)</li>
+      <li>Path forward for the company: scoping first internal project, hardware investment, evaluating TD vs alternatives</li>
+      <li>Optional: invitation to follow-up async support</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  TouchDesigner 3-Day Workshop · Curriculum v1 · 2026-05-08 · Wave Pongruengkiat<br>
+  Generated for client distribution. Pricing reference: Basic 280K · Standard 420K · Premium 650K+ THB.
+</footer>
+
+</body>
+</html>

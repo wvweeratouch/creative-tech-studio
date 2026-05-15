@@ -1,0 +1,28 @@
+# Private client tracking — never commit to public repo
+clients/
+*.client.md
+*.client.local
+
+# Local notes
+*.local.md
+.local/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Build / temp
+node_modules/
+dist/
+.cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
